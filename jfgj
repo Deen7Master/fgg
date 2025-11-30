@@ -97,6 +97,5 @@ local Toggle = Tab:CreateToggle({
                 hrp.CFrame = CFrame.new(Vector3.new(5600, 100, 2500))
                 for i = 1, 50 do if not looping then break end task.wait(0.1) end
                 if not looping then break end
-        end
     end,
 })
