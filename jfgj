@@ -42,7 +42,7 @@ local Tab = Window:CreateTab("Farm", 4483362458) -- Title, Image
 local looping = false
 
 local Toggle = Tab:CreateToggle({
-    Name = "Auto Teleport Loop",
+    Name = "Auto Teleport all island",
     CurrentValue = false,
     Flag = "TeleportLoopToggle",
     Callback = function(Value)
@@ -77,6 +77,26 @@ local Toggle = Tab:CreateToggle({
                 hrp.CFrame = CFrame.new(Vector3.new(-4166, 100, 4562))
                 for i = 1, 50 do if not looping then break end task.wait(0.1) end
             end
+        end
+    end,
+})
+
+local Toggle = Tab:CreateToggle({
+    Name = "Auto Teleport only Giant island",
+    CurrentValue = false,
+    Flag = "TeleportLoopToggle",
+    Callback = function(Value)
+        looping = Value
+
+        if Value then
+            while looping do
+                local hrp = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
+                hrp = hrp:WaitForChild("HumanoidRootPart")
+
+                -- Giant
+                hrp.CFrame = CFrame.new(Vector3.new(5600, 100, 2500))
+                for i = 1, 50 do if not looping then break end task.wait(0.1) end
+                if not looping then break end
         end
     end,
 })
