@@ -81,10 +81,12 @@ local Toggle = Tab:CreateToggle({
     end,
 })
 
+local looping = false
+
 local Toggle = Tab:CreateToggle({
-    Name = "Auto Teleport only Giant island",
+    Name = "Loop Giant TP",
     CurrentValue = false,
-    Flag = "TeleportLoopToggle",
+    Flag = "LoopGiantTP",
     Callback = function(Value)
         looping = Value
 
@@ -94,10 +96,13 @@ local Toggle = Tab:CreateToggle({
                 hrp = hrp:WaitForChild("HumanoidRootPart")
 
                 -- Giant
-                hrp.CFrame = CFrame.new(Vector3.new(5600, 100, 2500))
-                for i = 1, 50 do if not looping then break end task.wait(0.1) end
-                if not looping then break end
+                hrp.CFrame = CFrame.new(Vector3.new(5600, 30, 2500))
+                for i = 1, 50 do 
+                    if not looping then break end
+                    task.wait(0.1)
+                end
             end
-         end
+        end
     end,
 })
+
